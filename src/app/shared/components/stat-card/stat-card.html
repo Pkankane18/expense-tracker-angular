@@ -1,0 +1,13 @@
+<article
+  class="stat-card"
+  [class.stat-card--neutral]="tone() === 'neutral'"
+  [class.stat-card--income]="tone() === 'income'"
+  [class.stat-card--expense]="tone() === 'expense'"
+  [class.stat-card--warning]="tone() === 'warning'"
+>
+  <p>{{ label() }}</p>
+  <strong>{{ value() }}</strong>
+  @if (helper()) {
+    <span>{{ helper() }}</span>
+  }
+</article>

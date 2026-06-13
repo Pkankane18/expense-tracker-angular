@@ -1,0 +1,128 @@
+.transaction-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.transaction-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+  background: var(--surface-muted);
+}
+
+.transaction-main {
+  display: flex;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.type-marker {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 8px;
+  background: rgba(191, 63, 63, 0.12);
+  color: var(--expense);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.type-marker--income {
+  background: rgba(27, 94, 32, 0.12);
+  color: var(--income);
+}
+
+h3,
+p,
+small {
+  margin: 0;
+}
+
+h3 {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+p,
+small {
+  color: var(--muted);
+}
+
+p {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+}
+
+small {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.transaction-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.55rem;
+}
+
+strong {
+  color: var(--expense);
+  font-size: 1rem;
+}
+
+.income {
+  color: var(--income);
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+button {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.empty-state {
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface-muted);
+
+  strong {
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0.5rem auto 0;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 620px) {
+  .transaction-item {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-side {
+    justify-items: start;
+  }
+}

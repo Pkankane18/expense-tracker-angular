@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.stat-card {
+  min-height: 126px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+
+  p,
+  strong,
+  span {
+    display: block;
+  }
+
+  p {
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: var(--ink);
+    font-size: 1.7rem;
+    line-height: 1.1;
+  }
+
+  span {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+.stat-card--income {
+  border-left: 4px solid var(--income);
+}
+
+.stat-card--expense {
+  border-left: 4px solid var(--expense);
+}
+
+.stat-card--warning {
+  border-left: 4px solid var(--warning);
+}
+
+.stat-card--neutral {
+  border-left: 4px solid var(--accent);
+}

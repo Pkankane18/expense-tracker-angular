@@ -1,0 +1,55 @@
+:root {
+  --ink: #16201d;
+  --muted: #61706a;
+  --accent: #13537a;
+  --income: #1b5e20;
+  --expense: #bf3f3f;
+  --warning: #9f6b16;
+  --surface: #fffdf8;
+  --surface-muted: #f6f1e7;
+  --border: #e6dccb;
+  --border-strong: #cabda6;
+  --shadow-soft: 0 18px 45px rgba(36, 31, 23, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    linear-gradient(115deg, rgba(19, 83, 122, 0.08), transparent 28%),
+    linear-gradient(245deg, rgba(27, 94, 32, 0.08), transparent 34%),
+    #f4efe5;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+select {
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+::selection {
+  background: rgba(19, 83, 122, 0.18);
+}

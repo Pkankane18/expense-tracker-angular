@@ -1,0 +1,102 @@
+<main class="dashboard-shell">
+  <section class="dashboard-hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Personal finance workspace</p>
+      <h1 id="page-title">Expense Tracker</h1>
+      <p class="hero-copy">
+        Track income, spending, categories, and monthly cash flow in one focused Angular app.
+      </p>
+    </div>
+    <div class="hero-balance" aria-label="Current balance">
+      <span>Balance</span>
+      <strong>{{ balance() | currencyInr }}</strong>
+    </div>
+  </section>
+
+  <section class="summary-grid" aria-label="Account summary">
+    <app-stat-card
+      label="Income"
+      [value]="totalIncome() | currencyInr"
+      tone="income"
+      helper="Total money received"
+    />
+    <app-stat-card
+      label="Expenses"
+      [value]="totalExpense() | currencyInr"
+      tone="expense"
+      helper="Total money spent"
+    />
+    <app-stat-card
+      label="Transactions"
+      [value]="transactions().length.toString()"
+      tone="neutral"
+      helper="Saved locally in browser"
+    />
+    <app-stat-card
+      label="Top Spend"
+      [value]="topExpenseCategory()"
+      tone="warning"
+      helper="Highest expense category"
+    />
+  </section>
+
+  <!-- charts moved into summary cards -->
+
+  <section class="workspace-grid">
+    <app-transaction-form
+      [transaction]="editingTransaction()"
+      (save)="saveTransaction($event)"
+      (cancelEdit)="cancelEdit()"
+    />
+
+    <section class="transactions-panel" aria-labelledby="transactions-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Ledger</p>
+          <h2 id="transactions-title">Transactions</h2>
+        </div>
+        <button class="ghost-button" type="button" (click)="resetFilters()">Reset</button>
+      </div>
+
+      <div class="filters" aria-label="Transaction filters">
+        <label>
+          Type
+          <select [value]="filters().type" (change)="updateTypeFilter($any($event.target).value)">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select
+            [value]="filters().category"
+            (change)="updateCategoryFilter($any($event.target).value)"
+          >
+            <option value="all">All</option>
+            @for (category of categories(); track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Month
+          <select [value]="filters().month" (change)="updateMonthFilter($any($event.target).value)">
+            <option value="all">All</option>
+            @for (month of months(); track month) {
+              <option [value]="month">{{ month }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <app-transaction-list
+        [transactions]="filteredTransactions()"
+        (edit)="editTransaction($event)"
+        (delete)="deleteTransaction($event)"
+      />
+    </section>
+  </section>
+</main>

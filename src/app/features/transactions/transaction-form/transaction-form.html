@@ -1,0 +1,66 @@
+<section class="form-panel" aria-labelledby="transaction-form-title">
+  <div class="form-heading">
+    <p class="eyebrow">Entry</p>
+    <h2 id="transaction-form-title">
+      {{ transaction() ? 'Edit transaction' : 'Add transaction' }}
+    </h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Title
+      <input type="text" formControlName="title" placeholder="Dinner, salary, rent" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <span class="field-error">Enter at least 3 characters.</span>
+      }
+    </label>
+
+    <div class="two-column">
+      <label>
+        Amount
+        <input type="number" min="1" formControlName="amount" />
+        @if (form.controls.amount.touched && form.controls.amount.invalid) {
+          <span class="field-error">Amount should be more than 0.</span>
+        }
+      </label>
+
+      <label>
+        Type
+        <select formControlName="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="two-column">
+      <label>
+        Category
+        <select formControlName="category">
+          @for (category of categories(form.controls.type.value); track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Date
+        <input type="date" formControlName="date" />
+      </label>
+    </div>
+
+    <label>
+      Note
+      <textarea formControlName="note" rows="3" placeholder="Optional detail"></textarea>
+    </label>
+
+    <div class="actions">
+      @if (transaction()) {
+        <button class="secondary-button" type="button" (click)="cancel()">Cancel</button>
+      }
+      <button class="primary-button" type="submit">
+        {{ transaction() ? 'Update' : 'Add' }}
+      </button>
+    </div>
+  </form>
+</section>
